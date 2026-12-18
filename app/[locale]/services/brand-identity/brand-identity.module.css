@@ -1,0 +1,10 @@
+.heroImage { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #c7a36d40; }
+.lead { max-width: 780px; font-size: 18px; line-height: 1.95; margin: -8px 0 40px; }
+.work { padding: clamp(56px, 6vw, 88px) max(24px, calc((100vw - 1280px) / 2)); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cards a { display: block; }
+.cards img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; object-position: top; margin-bottom: 20px; }
+.cards p { font-size: 16px; line-height: 1.9; color: #c8c5bf; margin: 0; }
+.cards .tag { font-size: 14px; color: #e0c28f; margin-bottom: 6px; }
+.more { display: inline-block; margin-top: 40px; padding-block: 8px; font-size: 16px; border-bottom: 1px solid #c7a36d; }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }

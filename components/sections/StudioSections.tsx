@@ -11,7 +11,7 @@ const COPY = {
     items: [
       { title: 'دراسة الجدوى', fit: 'لمن يريد تقييم المشروع قبل الالتزام بالتأسيس أو التوسع.', deliverables: ['السوق والمنافسون ونموذج التشغيل', 'التكاليف والإيرادات والتدفقات النقدية', 'نقطة التعادل والسيناريوهات والمخاطر'] },
       { title: 'استراتيجية العلامة', fit: 'لمن يبدأ علامة جديدة أو يعيد تحديد اتجاهها.', deliverables: ['فهم الجمهور والسوق', 'التموضع وشخصية العلامة', 'الرسائل ونبرة التواصل'] },
-      { title: 'الهوية البصرية', fit: 'لمن يحتاج نظامًا متماسكًا يتجاوز تصميم الشعار.', deliverables: ['الشعار ونسخه', 'الألوان والخطوط والعناصر البصرية', 'دليل استخدام الهوية'] },
+      { title: 'الهوية البصرية', fit: 'لمن يحتاج نظامًا متماسكًا يتجاوز تصميم الشعار.', deliverables: ['الشعار ونسخه', 'الألوان والخطوط والعناصر البصرية', 'دليل استخدام الهوية'], path: '/services/brand-identity', link: 'تفاصيل تصميم الهوية البصرية' },
       { title: 'تطبيقات الهوية', fit: 'لمن يريد نقل الهوية إلى نقاط تواصل ملموسة.', deliverables: ['التغليف والمطبوعات', 'قوالب المحتوى الرقمي', 'تطبيقات الهوية بحسب نشاطك'] },
     ],
     request: 'ناقش احتياجك معنا',
@@ -35,7 +35,7 @@ const COPY = {
     items: [
       { title: 'Feasibility study', fit: 'For assessing a business before committing to setup or expansion.', deliverables: ['Market, competitors and operating model', 'Costs, revenue and cash flow', 'Break-even, scenarios and risks'] },
       { title: 'Brand strategy', fit: 'For a new brand or a business redefining its direction.', deliverables: ['Audience and market understanding', 'Positioning and brand personality', 'Messaging and tone of voice'] },
-      { title: 'Visual identity', fit: 'For a consistent system that goes beyond a logo.', deliverables: ['Logo and variations', 'Color, typography and visual elements', 'Brand usage guidelines'] },
+      { title: 'Visual identity', fit: 'For a consistent system that goes beyond a logo.', deliverables: ['Logo and variations', 'Color, typography and visual elements', 'Brand usage guidelines'], path: '/services/brand-identity', link: 'Explore brand identity design' },
       { title: 'Brand applications', fit: 'For bringing your identity to real touchpoints.', deliverables: ['Packaging and print', 'Digital content templates', 'Applications tailored to your business'] },
     ],
     request: 'Discuss your needs',
@@ -68,6 +68,7 @@ export function StudioServices({ locale }: { locale: Locale }) {
             <h3>{service.title}</h3>
             <p>{service.fit}</p>
             <ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
+            {'path' in service && <Link className={styles.textLink} href={`/${locale}${service.path}`}>{service.link}</Link>}
           </article>
         ))}
       </div>

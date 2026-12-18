@@ -10,7 +10,7 @@ import { sessionCampaign } from '@/lib/campaign-session';
 import { trackConversion } from '@/lib/web-analytics';
 import styles from './StudioSections.module.css';
 
-export function StudioContact({ locale, service }: { locale: Locale; service?: 'loyalty' }) {
+export function StudioContact({ locale, service }: { locale: Locale; service?: 'loyalty' | 'identity' }) {
   const ar = locale === 'ar';
   const loyalty = service === 'loyalty';
   const loyaltyLabel = ar ? 'تصميم وتجهيز بطاقات الولاء الرقمية' : 'Digital loyalty card design and setup';
@@ -76,7 +76,7 @@ export function StudioContact({ locale, service }: { locale: Locale; service?: '
         <label htmlFor="enquiry-organisation">{ar ? 'اسم المشروع أو النشاط' : 'Business or project name'}<input id="enquiry-organisation" name="organisation" autoComplete="organization" required maxLength={200} /></label>
         {loyalty && <label htmlFor="enquiry-phone">{ar ? 'رقم الجوال — اختياري' : 'Phone number — optional'}<input id="enquiry-phone" name="phone" type="tel" dir="ltr" autoComplete="tel" maxLength={30} /></label>}
         <label htmlFor="enquiry-service">{ar ? 'الخدمة المطلوبة' : 'Service needed'}
-          <select id="enquiry-service" name="service" defaultValue={loyalty ? loyaltyLabel : ''} required>
+          <select id="enquiry-service" name="service" defaultValue={loyalty ? loyaltyLabel : service === 'identity' ? (ar ? 'الهوية البصرية' : 'Visual identity') : ''} required>
             <option value="" disabled>{ar ? 'اختر الخدمة' : 'Select a service'}</option>
             <option>{ar ? 'دراسة الجدوى' : 'Feasibility study'}</option>
             <option>{ar ? 'دراسة الجدوى واستراتيجية العلامة والهوية' : 'Feasibility, brand strategy and identity'}</option>

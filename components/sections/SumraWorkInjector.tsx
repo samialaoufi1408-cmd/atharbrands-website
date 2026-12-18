@@ -69,7 +69,7 @@ export function SumraWorkInjector({ locale }: { locale: Locale }) {
         <div className="sumraPortfolioCopy" dir={ar ? 'rtl' : 'ltr'}>
           <div className="sumraPortfolioTopline">
             <span>04</span>
-            <small>{ar ? 'مشروع تصوري من ATHRBRANDS' : 'Concept project by ATHRBRANDS'}</small>
+            <small>{ar ? 'مشروع تصوري من ATHR BRANDS' : 'Concept project by ATHR BRANDS'}</small>
           </div>
 
           <p className="sumraPortfolioSector">

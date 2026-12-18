@@ -31,7 +31,7 @@ export function DahshaWorkInjector({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="dahshaCopy" dir={ar ? 'rtl' : 'ltr'}>
-        <div className="dahshaTop"><span>05</span><small>{ar ? 'مشروع تصوري من ATHRBRANDS' : 'Concept project by ATHRBRANDS'}</small></div>
+        <div className="dahshaTop"><span>05</span><small>{ar ? 'مشروع تصوري من ATHR BRANDS' : 'Concept project by ATHR BRANDS'}</small></div>
         <p className="dahshaSector">{ar ? 'متجر ألعاب وتجارب للأطفال · السعودية' : 'Children’s play & discovery store · Saudi Arabia'}</p>
         <h3>{ar ? 'دهشة' : 'DAHSHA'}</h3>
         <p>{ar ? 'هوية مرحة ترى العالم بعين الطفل، وتحوّل الفضول والاختيار والخيال إلى نظام بصري حي وقابل للتوسع.' : 'A playful identity that sees the world through a child’s eyes, turning curiosity, choice and imagination into a lively scalable system.'}</p>
