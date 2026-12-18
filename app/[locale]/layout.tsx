@@ -5,7 +5,8 @@ import { locales, Locale } from '@/content/site';
 import { LightboxProvider } from '@/components/fx/Lightbox';
 import { LightboxRoot } from '@/components/fx/Lightbox';
 import { FloatingContact } from '@/components/sections/ProjectContact';
-import { SITE_URL } from '@/lib/case-metadata';
+import { SHARE_IMAGE, SITE_URL } from '@/lib/case-metadata';
+import { CONTACT_EMAIL, CONTACT_LINKEDIN, CONTACT_PHONE } from '@/lib/contact';
 import { notFound } from 'next/navigation';
 import '../globals.css';
 import '../v4-arrow.css';
@@ -25,11 +26,11 @@ export function generateMetadata({ params }: { params: { locale: Locale } }): Me
   return {
     metadataBase: new URL(SITE_URL),
     title: ar
-      ? 'أثر | استراتيجية وتصميم الهويات البصرية'
-      : 'ATHRBRANDS | Brand Strategy & Visual Identity',
+      ? 'تصميم هوية بصرية في الرياض | استوديو أثر ATHR BRANDS'
+      : 'Brand Identity Design Studio in Riyadh | ATHR BRANDS',
     description: ar
-      ? 'استوديو سعودي متخصص في استراتيجية العلامة وتصميم الهوية البصرية للعلامات الطموحة.'
-      : 'A Saudi studio specializing in brand strategy and visual identity systems for ambitious brands.',
+      ? 'استوديو سعودي في الرياض لتصميم الهوية البصرية واستراتيجية العلامة: شعار، دليل هوية، تغليف وتطبيقات. اطّلع على أعمالنا وابدأ مشروعك.'
+      : 'A Riyadh studio for brand strategy and visual identity: logo, brand guidelines, packaging and applications. See our work and start your project.',
     alternates: {
       canonical: `/${params.locale}`,
       languages: { en: '/en', ar: '/ar' },
@@ -37,14 +38,14 @@ export function generateMetadata({ params }: { params: { locale: Locale } }): Me
     openGraph: {
       type: 'website',
       locale: ar ? 'ar_SA' : 'en_US',
-      siteName: 'ATHRBRANDS',
+      siteName: 'ATHR BRANDS',
       title: ar
-        ? 'أثر | استراتيجية وتصميم الهويات البصرية'
-        : 'ATHRBRANDS | Brand Strategy & Visual Identity',
+        ? 'تصميم هوية بصرية في الرياض | استوديو أثر ATHR BRANDS'
+        : 'Brand Identity Design Studio in Riyadh | ATHR BRANDS',
       description: ar
         ? 'نحوّل الفكرة إلى نظام بصري واضح ومتماسك، من التموضع إلى كل نقطة تواصل.'
         : 'We turn ideas into clear, coherent visual systems—from positioning to every meaningful touchpoint.',
-      images: ['/assets/aura-featured.png'],
+      images: [SHARE_IMAGE],
     },
     icons: {
       icon: '/favicon.svg',
@@ -77,21 +78,29 @@ export default function LocaleLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'ProfessionalService',
-              name: 'ATHRBRANDS',
+              '@id': `${SITE_URL}/#studio`,
+              name: 'ATHR BRANDS',
               alternateName: 'أثر لصناعة الهويات البصرية',
               url: SITE_URL,
+              logo: `${SITE_URL}/apple-touch-icon.png`,
+              image: `${SITE_URL}${SHARE_IMAGE.url}`,
+              telephone: CONTACT_PHONE,
               description:
                 params.locale === 'ar'
                   ? 'استوديو سعودي لاستراتيجية العلامة وتصميم الهوية البصرية'
                   : 'Saudi brand strategy and visual identity studio',
               address: {
                 '@type': 'PostalAddress',
-                addressRegion: 'Riyadh',
+                addressLocality: params.locale === 'ar' ? 'الرياض' : 'Riyadh',
                 addressCountry: 'SA',
               },
               areaServed: ['Saudi Arabia', 'GCC'],
-              email: 'admin@athrbrands.com',
-              sameAs: ['https://www.linkedin.com/in/sami-alaoufi'],
+              email: CONTACT_EMAIL,
+              founder: {
+                '@type': 'Person',
+                name: params.locale === 'ar' ? 'سامي العوفي' : 'Sami Al Aoufi',
+                sameAs: [CONTACT_LINKEDIN],
+              },
             }),
           }}
         />

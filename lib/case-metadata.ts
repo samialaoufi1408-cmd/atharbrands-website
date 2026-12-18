@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import type { Locale } from '@/content/site';
 
 export const SITE_URL = 'https://www.athrbrands.sa';
+/** Default link preview: 1200×630, under 300 KB. */
+export const SHARE_IMAGE = { url: '/assets/og-athr.jpg', width: 1200, height: 630, alt: 'ATHR BRANDS — هويةٌ تُرى. أثرٌ يبقى.' };
 export const CASE_SLUGS = ['athrbrands', 'aevu', 'rahb-aldar', 'tatabu', 'wizan', 'sumra', 'dahsha', 'nabra'] as const;
 export type CaseSlug = typeof CASE_SLUGS[number];
 
@@ -64,12 +66,12 @@ export function caseMetadata(locale: Locale, slug: CaseSlug): Metadata {
     },
     openGraph: {
       type: 'website',
-      siteName: 'ATHRBRANDS',
+      siteName: 'ATHR BRANDS',
       locale: locale === 'ar' ? 'ar_SA' : 'en_US',
       title,
       description,
       url: path,
-      images: [heroImages[slug] ?? '/assets/aura-featured.png'],
+      images: [heroImages[slug] ?? SHARE_IMAGE],
     },
   };
 }

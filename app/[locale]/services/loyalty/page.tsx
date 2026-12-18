@@ -6,7 +6,7 @@ import { locales, type Locale } from '@/content/site';
 import { Seal } from '@/components/brand/Seal';
 import { StudioContact } from '@/components/sections/StudioContact';
 import { CONTACT_PHONE } from '@/lib/contact';
-import { SITE_URL } from '@/lib/case-metadata';
+import { SHARE_IMAGE, SITE_URL } from '@/lib/case-metadata';
 import styles from './loyalty.module.css';
 
 const COPY = {
@@ -84,7 +84,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return {
     title: `${c.title} | ATHR BRANDS`, description: c.description,
     alternates: { canonical: `/${locale}/services/loyalty`, languages: { ar: '/ar/services/loyalty', en: '/en/services/loyalty' } },
-    openGraph: { title: c.title, description: c.description, url: `${SITE_URL}/${locale}/services/loyalty`, images: ['/assets/aura-featured.png'] },
+    openGraph: { title: c.title, description: c.description, url: `${SITE_URL}/${locale}/services/loyalty`, images: [SHARE_IMAGE] },
   };
 }
 
